@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafarSaathi — Your All-in-One Buddy Planner</title>
+  <link rel="icon" type="image/png" href="assets/safarsaathi-logo-icon.png" />
+  <meta name="description" content="SafarSaathi: Every Budget. Every Generation. All in One Place. Budget-friendly multi-generational trips, 60+ senior care, wheelchair-accessible travel, Airbnbs to hotels, kids arenas & special dinner dates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="safarsaathi.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SafarSaathi — Your All-in-One Buddy Planner">
+        <span class="brand-mark ss-mark ss-logo-wrap">
+          <img src="assets/safarsaathi-logo-icon.png" alt="SafarSaathi Final Logo" class="ss-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SafarSaathi</span>
+          <span class="brand-tag">Your All-in-One Buddy Planner</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#ssBentoSection" class="nav-link">Explore</a>
+        <a href="#destinations" class="nav-link">Multi-Gen</a>
+        <a href="#care-hub" class="nav-link">60+ Care</a>
+        <a href="#planner" class="nav-link">Stays</a>
+        <a href="#partners" class="nav-link nav-partner-link">Find Partner</a>
+        <a href="#budget" class="nav-link">Budget</a>
+        <a href="#buddies" class="nav-link">Activities</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="pill-toggle hide-mobile" id="currencyToggle" title="Switch currency between INR and USD" aria-label="Switch currency">
+          <span id="currencyLabel">₹ INR</span>
+        </button>
+        <button type="button" class="pill-toggle senior-pill" id="a11yToggle" title="Toggle Senior & Accessible Mode (60+) — larger text & higher contrast" aria-pressed="false">
+          <span aria-hidden="true">♿</span>
+          <span class="hide-mobile">Senior Mode (60+)</span>
+        </button>
+        <button type="button" class="btn-signin hide-mobile" id="ssSignInBtn">Sign In</button>
+        <button type="button" class="trip-btn" id="openDrawerBtn" aria-label="Open my trip plan drawer" style="padding:7px 11px;">
+          <span class="trip-badge" id="navItemCount">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section + Floating Glassmorphism Trip Planner Card -->
+    <section class="ss-hero" id="top">
+      <div class="ss-hero-stage" id="ssHeroStage">
+        <div class="ss-hero-slides" aria-hidden="true">
+          <img src="assets/hero-travel.jpg" alt="" class="ss-hero-slide active" data-scene-label="Multi-Gen Family Escape" />
+          <img src="assets/dest-kerala.jpg" alt="" class="ss-hero-slide" data-scene-label="Kerala Backwaters" />
+          <img src="assets/dest-munnar.jpg" alt="" class="ss-hero-slide" data-scene-label="Munnar Tea Hills" />
+          <img src="assets/dest-udaipur.jpg" alt="" class="ss-hero-slide" data-scene-label="Udaipur Lakefront" />
+        </div>
+        <div class="ss-hero-glow" aria-hidden="true">
+          <span class="ss-orb ss-orb-1"></span>
+          <span class="ss-orb ss-orb-2"></span>
+          <span class="ss-orb ss-orb-3"></span>
+        </div>
+        <div class="ss-hero-fade" aria-hidden="true"></div>
+        <div class="container">
+          <div class="ss-hero-inner">
+            <span class="ss-eyebrow">
+              <span>🛡</span> 24/7 SafarSaathi On-Trip Support · Verified Accessible
+            </span>
+            <h1>Every Budget. Every Generation. All in One Place.</h1>
+            <p class="ss-hero-sub">You Pick the Vibe &amp; Budget. We Handle the Rest.</p>
+            <div class="ss-hero-pills">
+              <span class="ss-hero-pill">Travel Made Effortless — From Kids Arenas to 60+ Care.</span>
+              <span class="ss-hero-pill coral">You Select, You Pay, We Provide.</span>
+            </div>
+          </div>
+        </div>
+        <div class="ss-hero-dots" id="ssHeroDots" role="group" aria-label="Hero backdrop scenes">
+          <button type="button" class="ss-hero-dot active" data-slide="0" aria-label="Show Multi-Gen Family scene"></button>
+          <button type="button" class="ss-hero-dot" data-slide="1" aria-label="Show Kerala Backwaters scene"></button>
+          <button type="button" class="ss-hero-dot" data-slide="2" aria-label="Show Munnar Tea Hills scene"></button>
+          <button type="button" class="ss-hero-dot" data-slide="3" aria-label="Show Udaipur Lakefront scene"></button>
+          <span class="ss-hero-scene-label" id="ssHeroSceneLabel">Multi-Gen Family Escape</span>
+        </div>
+      </div>
+
+      <!-- Centered Floating Glassmorphism Trip Planner Card (Airbnb-Editorial Theme) -->
+      <div class="container ss-planner-wrap">
+        <div class="ss-glass-planner ss-editorial-bar" role="region" aria-label="SafarSaathi Quick Trip Builder">
+          <div class="gp-field">
+            <label for="ssWhereSelect" class="gp-label">Where to?</label>
+            <select id="ssWhereSelect" class="gp-select gp-clean-select">
+              <option value="kerala">Kerala Backwaters</option>
+              <option value="munnar">Munnar Tea Hills</option>
+              <option value="jaipur" selected>Anywhere · Jaipur</option>
+              <option value="udaipur">Udaipur Lakes</option>
+              <option value="goa">South Goa Beach</option>
+              <option value="pondicherry">Pondicherry Coast</option>
+              <option value="vietnam">Da Nang &amp; Hoi An</option>
+            </select>
+          </div>
+
+          <div class="gp-field">
+            <label for="ssWhoSelect" class="gp-label">Who's Traveling?</label>
+            <select id="ssWhoSelect" class="gp-select gp-clean-select">
+              <option value="family">Family + Seniors (60+) + Kids</option>
+              <option value="couple">Couples (Date Night)</option>
+              <option value="seniors">Seniors 60+ Care</option>
+              <option value="accessible">Wheelchair-Friendly</option>
+              <option value="pets">🐾 Pet-Friendly Trip</option>
+              <option value="kids">Kids Arena Focus</option>
+              <option value="friends">Friends / Solo</option>
+            </select>
+          </div>
+
+          <div class="gp-field gp-slider-col">
+            <div class="gp-budget-head">
+              <label for="ssBudgetSlider" class="gp-label" style="margin:0;">Budget Slider</label>
+              <span class="ss-slider-vibe" id="ssBudgetVibe">Comfort Fit</span>
+            </div>
+            <div class="ss-slider-shell" id="ssSliderShell" style="--slider-pct: 24%;">
+              <span class="ss-slider-bubble" id="ssBudgetVal">₹35,000</span>
+              <input type="range" id="ssBudgetSlider" class="gp-range" min="15000" max="100000" step="1000" value="35000" />
+            </div>
+            <div class="gp-tick-row" aria-label="Quick budget presets">
+              <button type="button" class="gp-quick-btn" data-budget-preset="15000">₹15K</button>
+              <button type="button" class="gp-quick-btn" data-budget-preset="35000">₹35K</button>
+              <button type="button" class="gp-quick-btn" data-budget-preset="65000">₹65K</button>
+              <button type="button" class="gp-quick-btn" data-budget-preset="100000">₹1L+</button>
+            </div>
+          </div>
+
+          <div class="gp-field gp-filters-col">
+            <span class="gp-label">Accessibility &amp; Filters</span>
+            <div class="gp-inline-checks">
+              <label class="gp-inline-check active"><input type="checkbox" data-gp-svc="transport" checked /> ✓ Wheelchair-Friendly</label>
+              <label class="gp-inline-check active"><input type="checkbox" data-gp-svc="stays" checked /> ✓ Ground Floor</label>
+              <label class="gp-inline-check active"><input type="checkbox" data-gp-svc="kidsArena" checked /> ✓ Kid-Friendly</label>
+              <label class="gp-inline-check"><input type="checkbox" data-gp-svc="petFriendly" /> 🐾 Pet-Friendly</label>
+            </div>
+          </div>
+
+          <button type="button" class="gp-cta" id="ssBuildTripBtn">Build My Trip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Airbnb-Style Icon Filter Bar -->
+    <section class="ss-filter-section" aria-label="Curated vibe and accessibility filters">
+      <div class="container">
+        <div class="ss-icon-filters" id="ssIconFilterBar"></div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Grid Section -->
+    <section class="ss-bento-section" id="ssBentoSection">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:20px;">
+          <div>
+            <div class="section-kicker">Editorial Bento Picks</div>
+            <h2 class="section-title">Curated Multi-Gen Escapes &amp; Inclusive Add-Ons</h2>
+            <p class="section-sub">Click any Bento card to load that package straight into your SafarSaathi Live Trip Dock — or spin a Surprise Activity!</p>
+          </div>
+          <span class="ss-trust-badge">🛡 24/7 SafarSaathi On-Trip Support &amp; Emergency Buddy</span>
+        </div>
+        <div class="bento-grid" id="ssBentoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Verified Local Guide & Care Companion Selector -->
+    <section class="section section-alt" id="buddies">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Trusted On-Ground Companions</div>
+            <h2 class="section-title">Add a Verified Local Buddy or Care Companion</h2>
+            <p class="section-sub">Because peace of mind makes every trip unforgettable — add a certified guide, wheelchair-trained 60+ escort, or kids arena chaperone directly into your budget.</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-sm" onclick="window.SafarSaathiFeatures.openSurpriseModal()">🎲 Spin Surprise Activity</button>
+        </div>
+        <div class="buddy-grid" id="ssBuddyGrid"></div>
+      </div>
+    </section>
+
+    <!-- Step 1: Smart Budget-Friendly & Suitability Destination Matcher (Preserved Logic) -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Multi-Gen Location Finder</div>
+            <h2 class="section-title">Compare All Destinations by Suitability &amp; Budget</h2>
+            <p class="section-sub">Tap a traveler profile to re-rank locations instantly by comfort pace, accessibility, and real estimated trip cost.</p>
+          </div>
+          <div class="chip-row" style="margin-bottom:0;" id="destScopeFilters">
+            <button type="button" class="chip active" data-scope="all">All Locations</button>
+            <button type="button" class="chip" data-scope="domestic">Domestic (India)</button>
+            <button type="button" class="chip" data-scope="international">Value International</button>
+            <button type="button" class="chip" data-scope="within">Fits My Budget</button>
+            <button type="button" class="chip" data-scope="pets">🐾 Pet-Friendly</button>
+          </div>
+        </div>
+        <div class="profile-grid" id="profileGrid" role="group" aria-label="Traveler group profile"></div>
+        <div class="dest-grid" id="destGrid"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Interactive Group-Aware Budget Planner (Preserved Logic) -->
+    <section class="section section-alt" id="budget">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Budget Optimizer</div>
+            <h2 class="section-title">Plan Every Rupee Before You Pack</h2>
+            <p class="section-sub">Adjust group counts, stay style, and days to see live cost splits across stays, transport, food, sightseeing, companions &amp; care buffer.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="autoOptimizeBtn">⚡ Auto-Fit to My Budget</button>
+        </div>
+
+        <div class="budget-layout">
+          <div class="card">
+            <h3>Traveler Group &amp; Trip Controls</h3>
+            <div class="counter-grid">
+              <div class="counter-box">
+                <div class="counter-meta"><strong>Adults</strong><span>13–59 yrs</span></div>
+                <div class="stepper">
+                  <button type="button" data-counter="adults" data-delta="-1" aria-label="Decrease adults">−</button>
+                  <output id="count-adults">2</output>
+                  <button type="button" data-counter="adults" data-delta="1" aria-label="Increase adults">+</button>
+                </div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-meta"><strong>Kids</strong><span>Concession applied</span></div>
+                <div class="stepper">
+                  <button type="button" data-counter="kids" data-delta="-1" aria-label="Decrease kids">−</button>
+                  <output id="count-kids">0</output>
+                  <button type="button" data-counter="kids" data-delta="1" aria-label="Increase kids">+</button>
+                </div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-meta"><strong>60+ Seniors</strong><span>Discounts &amp; calm pace</span></div>
+                <div class="stepper">
+                  <button type="button" data-counter="seniors" data-delta="-1" aria-label="Decrease seniors">−</button>
+                  <output id="count-seniors">0</output>
+                  <button type="button" data-counter="seniors" data-delta="1" aria-label="Increase seniors">+</button>
+                </div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-meta"><strong>Accessible Care</strong><span>Step-free &amp; ramp</span></div>
+                <div class="stepper">
+                  <button type="button" data-counter="accessibleGuests" data-delta="-1" aria-label="Decrease accessible guests">−</button>
+                  <output id="count-accessibleGuests">0</output>
+                  <button type="button" data-counter="accessibleGuests" data-delta="1" aria-label="Increase accessible guests">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="budgetCapSlider">Your Target Budget Cap</label>
+                <span id="budgetCapLabel">₹35,000</span>
+              </div>
+              <input type="range" id="budgetCapSlider" min="15000" max="150000" step="1000" value="35000" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="daysSlider">Trip Duration (Days)</label>
+                <span id="daysLabel">4 Days / 3 Nights</span>
+              </div>
+              <input type="range" id="daysSlider" min="2" max="10" step="1" value="4" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-label"><label for="foodStyleSelect">Dining &amp; Comfort Level</label></div>
+              <select id="foodStyleSelect" class="qf-select">
+                <option value="budget">Budget Local Eateries &amp; Home-Cooked</option>
+                <option value="comfort" selected>Comfort Mix (Cafés + Local Dining)</option>
+                <option value="premium">Fine Dining &amp; Special Celebrations</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="budgetStatusBanner" class="status-banner status-ok">
+              <div>
+                <strong id="budgetStatusTitle">Comfortably within budget!</strong>
+                <small id="budgetStatusSub">Plenty of room to add a dinner date or kids arena pass.</small>
+              </div>
+            </div>
+
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg id="budgetDonutSvg" viewBox="0 0 180 180" width="176" height="176" aria-label="Budget breakdown chart"></svg>
+                <div class="donut-center">
+                  <span>Est. Total</span>
+                  <strong id="donutTotalText">₹0</strong>
+                </div>
+              </div>
+              <div class="legend-list" id="budgetLegend"></div>
+            </div>
+
+            <div class="per-person-strip">
+              <div class="pp-box"><span>Per Traveler</span><strong id="ppCost">₹0</strong></div>
+              <div class="pp-box"><span>Per Day</span><strong id="pdCost">₹0</strong></div>
+              <div class="pp-box"><span>Est. Discounts</span><strong id="discountSaved" style="color:var(--success);">₹0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Airbnb to Hotel Stays, Transport, Places & Experiences (Preserved Logic) -->
+    <section class="section" id="planner">
+      <div class="container">
+        <div class="active-dest-bar">
+          <div>
+            <h3 id="activeDestHeading">Planning: Jaipur, Rajasthan</h3>
+            <p id="activeDestMeta">Best season: Oct – Mar · Budget fit · Accessible courtyard routes</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#ssBentoSection" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.34);">Change Location</a>
+            <button type="button" class="btn btn-accent btn-sm" id="bannerOpenDrawerBtn">Review Trip Plan</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Trip planning categories">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stays">🏨 Airbnb to Hotels</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="transport">🚐 Transport</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="places">🗺 Places to Visit Guide</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="experiences">✨ Dinner Dates, Kids Arena &amp; Fun</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-stays" role="tabpanel">
+          <div class="chip-row" id="stayFilters">
+            <button type="button" class="chip active" data-stay-filter="all">All Stays</button>
+            <button type="button" class="chip" data-stay-filter="airbnb">Airbnb / Homestay</button>
+            <button type="button" class="chip" data-stay-filter="hotel">Hotel</button>
+            <button type="button" class="chip" data-stay-filter="resort">Family Resort</button>
+            <button type="button" class="chip" data-stay-filter="heritage">Luxury / Heritage</button>
+            <button type="button" class="chip" data-stay-filter="wheelchair">♿ Wheelchair Ready</button>
+            <button type="button" class="chip" data-stay-filter="kidsFriendly">Kids Friendly</button>
+          </div>
+          <div class="cards-2" id="staysGrid"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-transport" role="tabpanel">
+          <p class="section-sub" style="margin-top:0;margin-bottom:18px;">Compare trains, coaches, private SUVs, flights, or ramp-equipped accessible vans with trained boarding support.</p>
+          <div class="cards-2" id="transportGrid"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-places" role="tabpanel">
+          <div class="chip-row" id="placeFilters">
+            <button type="button" class="chip active" data-place-filter="all">All Places</button>
+            <button type="button" class="chip" data-place-filter="Step-Free">♿ Step-Free</button>
+            <button type="button" class="chip" data-place-filter="60+ Low Walk">60+ Low Walk</button>
+            <button type="button" class="chip" data-place-filter="Kids Play Zone">Kids Friendly</button>
+            <button type="button" class="chip" data-place-filter="Romantic Viewpoint">Romantic Spots</button>
+            <button type="button" class="chip" data-place-filter="Must Visit">Must Visit</button>
+          </div>
+          <div class="cards-3" id="placesGrid"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-experiences" role="tabpanel">
+          <div class="spotlight-grid">
+            <div class="spotlight-card">
+              <img src="assets/exp-dinner.jpg" alt="Candlelight romantic dinner date table overlooking calm glowing water at dusk" />
+              <div class="spotlight-scrim" aria-hidden="true"></div>
+              <div class="spotlight-content">
+                <h4>Special Dinner Dates</h4>
+                <p>Candlelight rooftops, floating lantern jetties &amp; beach cabanas organized completely for you.</p>
+                <button type="button" class="btn btn-accent btn-sm" data-quick-exp="dinner">Explore Dinner Dates</button>
+              </div>
+            </div>
+            <div class="spotlight-card">
+              <img src="assets/exp-kids.jpg" alt="Bright modern wooden kids play arena and family creative activity space" />
+              <div class="spotlight-scrim" aria-hidden="true"></div>
+              <div class="spotlight-content">
+                <h4>Kids Arena &amp; Family Play</h4>
+                <p>Supervised indoor play zones, craft workshops &amp; safe splash passes while parents unwind.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-quick-exp="kids">Explore Kids Arena</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-row" id="expFilters">
+            <button type="button" class="chip active" data-exp-filter="all">All Experiences</button>
+            <button type="button" class="chip" data-exp-filter="dinner">🕯 Dinner Dates</button>
+            <button type="button" class="chip" data-exp-filter="kids">🎨 Kids Arena</button>
+            <button type="button" class="chip" data-exp-filter="senior">☀ 60+ Calm Picks</button>
+            <button type="button" class="chip" data-exp-filter="accessible">♿ Accessible Tours</button>
+            <button type="button" class="chip" data-exp-filter="random">🎲 Random Fun</button>
+          </div>
+          <div class="cards-2" id="expGrid"></div>
+
+          <div class="random-box" id="randomBox">
+            <div class="random-result" id="randomResult">
+              <span class="kicker">🎲 Can't decide what to do? Try a spontaneous SafarSaathi pick!</span>
+              <h4 id="randomTitle">Spin for a Surprise Activity</h4>
+              <p id="randomDesc">Click shuffle and we’ll suggest a fun, budget-friendly activity tailored for your destination and group.</p>
+            </div>
+            <div class="random-actions">
+              <button type="button" class="btn btn-accent" id="spinRandomBtn">🎲 Shuffle Activity</button>
+              <button type="button" class="btn btn-outline" id="addRandomBtn" disabled>Add to My Plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Travel Partner Section (Split-Budget for Bachelors & Solo Travelers) -->
+    <section class="section section-alt" id="partners">
+      <div class="container">
+        <div class="partner-banner">
+          <div>
+            <span class="ss-eyebrow" style="margin-bottom:10px;background:rgba(255,255,255,0.16);color:#FFE4A3;border-color:rgba(255,255,255,0.3);">🎒 Bachelor &amp; Solo Budget Saver</span>
+            <h2>Traveling Solo? Find a Travel Partner &amp; Split the Bill!</h2>
+            <p>Why pay full price for a cab, Airbnb, or houseboat alone? Match with verified bachelors &amp; solo travelers heading to the same destination and cut trip costs by up to <strong>50%</strong>.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+            <button type="button" class="btn btn-accent" id="openPostPartnerBtn">+ Post My Trip &amp; Split Budget</button>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.86);">🛡 Always meet publicly · Verify IDs · Share live location</span>
+          </div>
+        </div>
+
+        <div class="chip-row" id="ssPartnerFilters" style="margin-bottom:20px;">
+          <button type="button" class="chip active" data-partner-filter="all">All Travelers</button>
+          <button type="button" class="chip" data-partner-filter="under10k">💰 Split ≤ ₹10,000</button>
+          <button type="button" class="chip" data-partner-filter="female">Solo Female Friendly</button>
+          <button type="button" class="chip" data-partner-filter="udaipur">Udaipur</button>
+          <button type="button" class="chip" data-partner-filter="jaipur">Jaipur</button>
+          <button type="button" class="chip" data-partner-filter="goa">South Goa</button>
+          <button type="button" class="chip" data-partner-filter="munnar">Munnar</button>
+          <button type="button" class="chip" data-partner-filter="kerala">Kerala</button>
+          <button type="button" class="chip" data-partner-filter="pondicherry">Pondicherry</button>
+        </div>
+
+        <div class="partner-grid" id="ssPartnerGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dedicated 60+ Senior & Accessible Travel Care Hub -->
+    <section class="section section-alt" id="care-hub">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Inclusive Travel Promise</div>
+            <h2 class="section-title">Special Care for 60+ Seniors &amp; Disabled Travelers</h2>
+            <p class="section-sub">Travel belongs to everyone. Select your care checklist — SafarSaathi saves every preference straight to your Trip Pass and Live Trip Dock.</p>
+          </div>
+        </div>
+
+        <div class="care-layout">
+          <div class="care-photo-card">
+            <img src="assets/care-inclusive.jpg" alt="Smiling 60+ couple and friend using a modern wheelchair enjoying tea on a sunlit garden terrace with smooth ramp walkway" />
+            <div class="care-photo-scrim" aria-hidden="true"></div>
+            <div class="care-photo-body">
+              <h3 id="careDestTitle">Accessibility Brief: Jaipur</h3>
+              <p id="careDestSummary">Flat lower courtyards, golf-cart rides, and strong private hospital access.</p>
+              <div class="care-info-pills">
+                <div><strong>🏥 Nearest Care:</strong> <span id="careHospital">SMS Hospital &amp; Fortis Escorts</span></div>
+                <div><strong>⏱ Pace Tip:</strong> <span id="carePace">Visit forts before 10:30 AM, rest midday, enjoy sunset tea.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+            <div>
+              <h3 style="margin-bottom:6px;">Select Your Care &amp; Accessibility Preferences</h3>
+              <p style="margin:0 0 16px;font-size:0.86rem;color:var(--muted);">Checked items are synced directly with your SafarSaathi Live Trip Dock and local care buddy.</p>
+              <div class="care-checks-grid" id="careChecksGrid"></div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--primary);" id="careSelectedCount">0 care preferences selected</span>
+              <button type="button" class="btn btn-primary btn-sm" id="applyAccessiblePresetBtn">Auto-Select Wheelchair &amp; 60+ Best Combo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generated Day-by-Day Itinerary Preview -->
+    <section class="section" id="itinerary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Auto-Organized Schedule</div>
+            <h2 class="section-title">Your Live Day-by-Day Itinerary</h2>
+            <p class="section-sub">Every place, dinner date, kids arena pass, and random activity you add is automatically grouped into a comfortable pace.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.SafarSaathiFeatures.openItinDrawer()">Open Visual Timeline</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="savedTripsBtn">Saved Plans (<span id="savedCount">0</span>)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="savePlanBtn">Save This Plan</button>
+          </div>
+        </div>
+        <div class="itinerary-grid" id="itineraryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/safarsaathi-logo-final.png" alt="SafarSaathi — Buddy Planner Final Logo" class="ss-footer-logo" />
+          <p class="footer-brand" style="margin-top:10px;">SafarSaathi</p>
+          <p style="font-size:0.88rem;max-width:420px;color:rgba(255,255,255,0.8);margin:0;">
+            Your All-in-One Buddy Planner — <em>You Select, You Pay, We Provide.</em>
+            Thoughtfully crafted for families, kids, couples, 60+ seniors &amp; accessible journeys.
+          </p>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin:0 0 10px;font-size:0.9rem;">Explore SafarSaathi</h4>
+          <ul class="footer-links">
+            <li><a href="#ssBentoSection">Bento Curated Escapes</a></li>
+            <li><a href="#buddies">Verified Local Buddies</a></li>
+            <li><a href="#budget">Budget Optimizer</a></li>
+            <li><a href="#care-hub">60+ &amp; Accessible Care</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin:0 0 10px;font-size:0.9rem;">Trust &amp; Support</h4>
+          <ul class="footer-links">
+            <li>24/7 On-Trip Emergency Buddy</li>
+            <li>Verified Accessibility Badges</li>
+            <li>Transparent All-in-One Pricing</li>
+            <li>Promo Code: <strong>BUDDY10</strong> (10% off)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SafarSaathi — Your All-in-One Buddy Planner (Interactive Demo)</span>
+        <span>You Select, You Pay, We Provide.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Collapsible Bottom-Right Floating Live Trip Dock -->
+  <aside class="ss-dock" id="ssLiveDock" aria-label="SafarSaathi Live Trip Dock">
+    <div class="ss-dock-head" id="dockToggleHead" role="button" tabindex="0" aria-label="Toggle Live Trip Dock">
+      <span class="ss-dock-title">
+        <span>🧭</span> <span id="dockHeadTitleText">SafarSaathi Live Trip Dock</span>
+      </span>
+      <button type="button" class="ss-dock-toggle" id="dockToggleIcon" aria-label="Collapse or expand dock">−</button>
+    </div>
+    <div class="ss-dock-body">
+      <div class="dock-summary-line" id="dockSummaryLine">Jaipur | 3 Travelers • ₹0 Selected</div>
+      <div class="dock-services-line" id="dockServicesLine">Stays, Transport, Guides &amp; Kids Arena</div>
+
+      <div class="dock-progress-wrap" aria-hidden="true">
+        <div class="dock-progress-bar" id="dockProgressBar" style="width:65%;"></div>
+      </div>
+      <div class="dock-budget-meta">
+        <span id="dockBudgetStatus">Within budget cap</span>
+        <span id="dockPctLabel">65%</span>
+      </div>
+
+      <details class="dock-care-mini">
+        <summary>
+          <span>♿ 60+ &amp; Accessibility Checklist</span>
+          <span id="dockCareCount">0 active</span>
+        </summary>
+        <div class="dock-care-mini-list">
+          <label><input type="checkbox" data-dock-care="accessibleVan" /> Wheelchair-accessible van with ramp</label>
+          <label><input type="checkbox" data-dock-care="elevator" /> Ground-floor / elevator-access stay</label>
+          <label><input type="checkbox" data-dock-care="rollin" /> Grab bars &amp; step-free bathroom</label>
+          <input type="text" id="dockMedNotes" placeholder="Dietary / medical assistance note..." style="margin-top:4px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.74rem;background:#fff;" />
+        </div>
+      </details>
+
+      <div class="dock-actions">
+        <button type="button" class="dock-btn" id="dockAutoFitBtn">⚡ Auto-Fit Budget</button>
+        <button type="button" class="dock-btn" id="dockViewItinBtn">View Day-by-Day Plan</button>
+      </div>
+      <button type="button" class="dock-btn pay-cta" id="dockPayBtn">Proceed to One-Click Payment</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Existing Trip Package Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="tripDrawer" aria-label="My Trip Plan Drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>SafarSaathi Trip Package</h3>
+        <span style="font-size:0.78rem;color:var(--muted);">You Select, You Pay, We Provide.</span>
+      </div>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close trip plan drawer">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <div class="grand-total-row">
+        <div>
+          <span style="font-size:0.8rem;color:var(--muted);display:block;font-weight:700;">All-in-One Package Total</span>
+          <span style="font-size:0.74rem;color:var(--success);font-weight:700;" id="drawerSavingsNote"></span>
+        </div>
+        <strong id="drawerGrandTotal">₹0</strong>
+      </div>
+      <button type="button" class="btn btn-accent btn-block" id="proceedBookBtn">Open All-in-One Trip Pass</button>
+      <p class="demo-disclaimer">Interactive demo preview — no real card or payment is charged.</p>
+    </div>
+  </aside>
+
+  <!-- Interactive Day-by-Day Visual Itinerary Drawer -->
+  <div class="drawer-overlay" id="ssItinOverlay"></div>
+  <aside class="drawer" id="ssItinDrawer" aria-label="Day-by-Day Visual Itinerary" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Day-by-Day Visual Plan</h3>
+        <span style="font-size:0.78rem;color:var(--muted);">Morning · Afternoon Comfort Rest · Evening</span>
+      </div>
+      <button type="button" class="icon-close" id="closeItinDrawerBtn" aria-label="Close itinerary drawer">×</button>
+    </div>
+    <div class="drawer-body" id="ssItinDrawerBody"></div>
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-accent btn-block" id="itinToPassBtn">Proceed to All-in-One Trip Pass</button>
+    </div>
+  </aside>
+
+  <!-- Interactive "Surprise Me!" 3D Flip-Card Modal -->
+  <div class="modal-overlay" id="ssSurpriseModal" role="dialog" aria-modal="true" aria-labelledby="ssSurpriseTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="ssSurpriseTitle" style="margin:0;color:var(--primary);">🎲 Surprise Me! Activity Spinner</h3>
+        <button type="button" class="icon-close" id="closeSurpriseBtn" aria-label="Close surprise activity modal">×</button>
+      </div>
+      <div class="chip-row" style="margin-bottom:8px;">
+        <button type="button" class="chip active" data-surprise-filter="all">All</button>
+        <button type="button" class="chip" data-surprise-filter="wheelchair">♿ Wheelchair</button>
+        <button type="button" class="chip" data-surprise-filter="seniors">60+ Friendly</button>
+        <button type="button" class="chip" data-surprise-filter="kids">Kids-Friendly</button>
+        <button type="button" class="chip" data-surprise-filter="romantic">Romantic</button>
+      </div>
+      <div class="flip-stage">
+        <div class="flip-card" id="ssFlipCard">
+          <div class="flip-face">
+            <img id="ssFlipPhoto" class="flip-photo" src="assets/dest-vietnam.jpg" alt="Random activity preview" />
+            <div class="flip-body">
+              <div class="flip-tags" id="ssFlipTags"></div>
+              <h4 id="ssFlipTitle" style="margin:0 0 6px;font-size:1.25rem;color:var(--primary-dark);">Sunset Boardwalk Tea + Traditional Puppet Show</h4>
+              <p id="ssFlipDesc" style="margin:0 0 8px;font-size:0.88rem;color:var(--ink-soft);"></p>
+              <strong id="ssFlipPrice" style="font-size:0.95rem;color:var(--accent-dark);"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="ssSpinFlipBtn" style="flex:1;">🎲 Flip Another Idea</button>
+        <button type="button" class="btn btn-accent" id="ssAddSurpriseBtn" style="flex:1;">+ Add to My Trip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SafarSaathi All-in-One Trip Pass Modal -->
+  <div class="modal-overlay" id="ssTripPassModal" role="dialog" aria-modal="true" aria-labelledby="ssTripPassTitle">
+    <div class="modal-card" id="ssTripPassContent" style="padding:28px;"></div>
+  </div>
+
+  <!-- Start Planning / Sign In Modal -->
+  <div class="modal-overlay" id="ssSignInModal" role="dialog" aria-modal="true" aria-labelledby="ssSignInTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="ssSignInTitle" style="margin:0;color:var(--primary);">Welcome to SafarSaathi</h3>
+        <button type="button" class="icon-close" id="closeSignInBtn" aria-label="Close sign in modal">×</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:0.88rem;color:var(--muted);">Personalize your buddy planner to save trips, accessibility notes &amp; family preferences.</p>
+      <form id="ssSignInForm">
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="ssUserName">Your Name</label>
+          <input type="text" id="ssUserName" required placeholder="e.g. Priya Kulkarni" />
+        </div>
+        <div class="form-field" style="margin-bottom:16px;">
+          <label for="ssUserEmail">Email or Mobile</label>
+          <input type="text" id="ssUserEmail" required placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">Start Planning with SafarSaathi</button>
+        <p class="demo-disclaimer">Demo sign-in only — stored locally in your browser.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Existing Booking / Saved Modals -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card" id="bookingModalContent"></div>
+  </div>
+  <div class="modal-overlay" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="savedModalTitle" style="margin:0;">Your Saved Trip Plans</h3>
+        <button type="button" class="icon-close" id="closeSavedModalBtn" aria-label="Close saved plans modal">×</button>
+      </div>
+      <div id="savedListBody"></div>
+    </div>
+  </div>
+
+  <!-- Destination Quick Info Modal (Wikipedia + Google Maps) -->
+  <div class="modal-overlay" id="ssDestQuickModal" role="dialog" aria-modal="true" aria-labelledby="ssDestQuickTitle">
+    <div class="modal-card" id="ssDestQuickContent" style="padding:0;overflow:hidden;max-width:520px;"></div>
+  </div>
+
+  <!-- Post Your Own Trip & Split Budget Modal -->
+  <div class="modal-overlay" id="ssPostPartnerModal" role="dialog" aria-modal="true" aria-labelledby="ssPostPartnerTitle">
+    <div class="modal-card" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="ssPostPartnerTitle" style="margin:0;color:var(--primary);">Post Your Trip &amp; Find a Partner</h3>
+        <button type="button" class="icon-close" id="closePostPartnerBtn" aria-label="Close post trip modal">×</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">Share your dates &amp; solo budget — we estimate your split price automatically and list your card right in the grid!</p>
+      <form id="ssPostPartnerForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="tpName">Your Name</label>
+            <input type="text" id="tpName" required placeholder="e.g. Siddharth Verma" />
+          </div>
+          <div class="form-field">
+            <label for="tpAge">Age</label>
+            <input type="number" id="tpAge" min="18" max="65" value="24" required />
+          </div>
+          <div class="form-field">
+            <label for="tpFrom">Traveling From</label>
+            <input type="text" id="tpFrom" required placeholder="e.g. Lucknow" />
+          </div>
+          <div class="form-field">
+            <label for="tpDest">Destination</label>
+            <select id="tpDest" class="qf-select" required>
+              <option value="udaipur">Udaipur</option>
+              <option value="jaipur">Jaipur</option>
+              <option value="goa">South Goa</option>
+              <option value="kerala">Kerala Backwaters</option>
+              <option value="munnar">Munnar Tea Hills</option>
+              <option value="pondicherry">Pondicherry</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="tpDates">Travel Dates</label>
+            <input type="text" id="tpDates" required placeholder="e.g. 5–8 Mar · 4 Days" />
+          </div>
+          <div class="form-field">
+            <label for="tpSoloBudget">Estimated Solo Budget (₹)</label>
+            <input type="number" id="tpSoloBudget" min="4000" step="500" value="18000" required />
+          </div>
+          <div class="form-field">
+            <label for="tpSpots">Buddies Needed</label>
+            <input type="number" id="tpSpots" min="1" max="5" value="2" required />
+          </div>
+          <div class="form-field">
+            <label for="tpVibe">Trip Vibe</label>
+            <input type="text" id="tpVibe" placeholder="e.g. Road Trip &amp; Cafés" />
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="tpBio">Short Note About Your Plan</label>
+          <textarea id="tpBio" rows="2" required placeholder="Splitting Airbnb, scooters &amp; evening dinners — chill vibes only!"></textarea>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;margin-bottom:14px;cursor:pointer;">
+          <input type="checkbox" id="tpFemaleOnly" style="accent-color:var(--primary);width:16px;height:16px;" />
+          Mark as Solo Female Friendly
+        </label>
+        <button type="submit" class="btn btn-accent btn-block">Publish Trip &amp; Save Demo Listing</button>
+        <p class="demo-disclaimer">Stored locally in your browser — demo community board.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="safarsaathi-links.js"></script>
+  <script src="app.js"></script>
+  <script src="safarsaathi-features.js"></script>
+  <script src="safarsaathi-partners.js"></script>
+</body>
+</html>

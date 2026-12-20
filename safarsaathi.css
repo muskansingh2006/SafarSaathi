@@ -1,0 +1,2288 @@
+/* ==========================================================================
+   SafarSaathi — "Airbnb Meets Bento" Editorial Design System
+   Palette: Warm Sand (#FAF8F5), Crisp White (#FFFFFF), Deep Forest Green
+   (#1B4332), Sunset Terracotta Coral (#E07A5F), Soft Ivory (#F3EFEA)
+   Typography: Plus Jakarta Sans (Headings) & DM Sans (Body)
+   ========================================================================== */
+
+:root {
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFEA;
+  --surface-tint: #F6F2EC;
+  --primary: #1B4332;
+  --primary-dark: #112B20;
+  --primary-mid: #2D6A4F;
+  --primary-light: #E8F1EC;
+  --accent: #E07A5F;
+  --accent-dark: #C45D42;
+  --accent-light: #FCEEE9;
+  --gold: #C68A1E;
+  --gold-light: #FDF3DC;
+  --ink: #17211C;
+  --ink-soft: #314039;
+  --muted: #5A6861;
+  --border: #E6DFD5;
+  --border-strong: #CFC5B7;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-glass: 0 20px 50px rgba(27, 67, 50, 0.14);
+  --shadow-bento: 0 10px 30px rgba(23, 33, 28, 0.08);
+  --shadow-dock: 0 18px 48px rgba(17, 43, 32, 0.22);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding-bottom: 44px; /* no full-width bottom bar blocking view! */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand-name, .sc-title, .dest-name, .bento-title {
+  font-family: var(--font-display);
+}
+
+/* Header Refinement */
+.site-header {
+  background: rgba(250, 248, 245, 0.94);
+  border-bottom: 1px solid var(--border);
+  height: 76px;
+}
+.brand-mark.ss-mark {
+  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(27, 67, 50, 0.22);
+}
+.brand-name {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.025em;
+}
+.brand-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.main-nav {
+  gap: 2px;
+}
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 10px;
+}
+.pill-toggle.senior-pill {
+  background: var(--surface);
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 7px 12px;
+  box-shadow: 0 2px 8px rgba(27, 67, 50, 0.08);
+}
+.pill-toggle.senior-pill.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(27, 67, 50, 0.28);
+}
+.btn-signin {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.18s ease;
+}
+.btn-signin:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   SafarSaathi Editorial Hero + Floating Glassmorphism Planner Card
+   ========================================================================== */
+.ss-hero {
+  position: relative;
+  background: linear-gradient(110deg, #FAF6F0 0%, #F4ECE2 42%, #E8EFEA 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: visible;
+  padding: 0 0 38px;
+}
+.ss-hero-stage {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.ss-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.ss-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 248, 245, 0.98) 0%,
+    rgba(250, 248, 245, 0.94) 36%,
+    rgba(250, 248, 245, 0.56) 58%,
+    rgba(250, 248, 245, 0.04) 84%
+  );
+}
+.ss-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 52px 0 88px;
+  max-width: 620px;
+}
+.ss-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.ss-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+.ss-hero-sub {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  max-width: 520px;
+}
+.ss-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ss-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(27, 67, 50, 0.14);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.ss-hero-pill.coral {
+  background: rgba(252, 238, 233, 0.92);
+  color: var(--accent-dark);
+  border-color: rgba(224, 122, 95, 0.35);
+}
+
+/* Floating Glassmorphism Trip Planner Card */
+.ss-planner-wrap {
+  position: relative;
+  z-index: 6;
+  margin-top: -62px;
+}
+.ss-glass-planner {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  box-shadow: var(--shadow-glass);
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.1fr 1.55fr auto;
+  gap: 14px;
+  align-items: center;
+}
+.gp-field {
+  padding: 4px 12px;
+  border-right: 1px solid var(--border);
+}
+.gp-field:nth-child(4) {
+  border-right: none;
+}
+.gp-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.gp-select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: rgba(250, 248, 245, 0.9);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gp-budget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.gp-budget-val {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.gp-range {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.gp-range-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.gp-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+.gp-check input {
+  accent-color: var(--primary);
+  margin: 0;
+  width: 13px;
+  height: 13px;
+}
+.gp-check.active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+.gp-cta {
+  background: linear-gradient(135deg, #E07A5F 0%, #D46548 100%);
+  color: #fff;
+  border: none;
+  border-radius: 18px;
+  padding: 16px 22px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  box-shadow: 0 10px 24px rgba(224, 122, 95, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+.gp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(224, 122, 95, 0.42);
+}
+
+/* ==========================================================================
+   Horizontal Airbnb-Style Icon Filter Bar
+   ========================================================================== */
+.ss-filter-section {
+  padding: 34px 0 12px;
+}
+.ss-icon-filters {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 6px 2px 12px;
+  scrollbar-width: thin;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ss-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  box-shadow: 0 3px 10px rgba(23, 33, 28, 0.04);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.ss-filter-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+.ss-filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.22);
+}
+.ss-filter-pill.surprise-pill {
+  background: linear-gradient(135deg, #FCEEE9 0%, #FDF3DC 100%);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.ss-filter-pill.surprise-pill:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Asymmetric Bento Grid Section
+   ========================================================================== */
+.ss-bento-section {
+  padding: 18px 0 54px;
+}
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(210px, auto);
+  gap: 20px;
+}
+.bento-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  box-shadow: var(--shadow-bento);
+  cursor: pointer;
+  min-height: 235px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+  border: 2px solid transparent;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(23, 33, 28, 0.16);
+}
+.bento-card.selected-bento {
+  border-color: var(--accent);
+}
+.bento-card.bento-large {
+  grid-column: span 7;
+  grid-row: span 2;
+  min-height: 510px;
+}
+.bento-card.bento-wide {
+  grid-column: span 5;
+  min-height: 245px;
+}
+.bento-card.bento-tall {
+  grid-column: span 5;
+  min-height: 245px;
+}
+.bento-card.bento-medium {
+  grid-column: span 6;
+  min-height: 260px;
+}
+.bento-card.bento-surprise {
+  grid-column: span 6;
+  min-height: 260px;
+  border: 2px dashed rgba(224, 122, 95, 0.85);
+}
+.bento-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.bento-card:hover .bento-img {
+  transform: scale(1.05);
+}
+.bento-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(13, 33, 25, 0.92) 0%,
+    rgba(13, 33, 25, 0.56) 52%,
+    rgba(13, 33, 25, 0.14) 100%
+  );
+}
+.bento-top-row {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 0;
+  margin-bottom: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.bento-price {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-dark);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+.bento-kind {
+  background: rgba(27, 67, 50, 0.86);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.bento-card.bento-surprise .bento-kind {
+  background: rgba(224, 122, 95, 0.96);
+}
+.bento-content {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+}
+.bento-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.bento-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.bento-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.18rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.bento-card.bento-large .bento-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+}
+.bento-sub {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 520px;
+}
+.bento-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.bento-card.bento-surprise .bento-action {
+  background: var(--accent);
+  color: #fff;
+}
+.bento-card:hover .bento-action {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Verified Local Buddy & Care Companion Section
+   ========================================================================== */
+.buddy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.buddy-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+.buddy-card:hover {
+  border-color: var(--primary-mid);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-bento);
+}
+.buddy-card.selected {
+  border-color: var(--primary);
+  background: #F4F9F6;
+}
+.buddy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.buddy-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.buddy-card.selected .buddy-icon {
+  background: var(--primary);
+  color: #fff;
+}
+.buddy-title {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.buddy-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.buddy-rating {
+  background: var(--gold-light);
+  color: #8A5A0B;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.buddy-badge-line {
+  display: inline-flex;
+  align-self: flex-start;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.buddy-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+.buddy-langs {
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+.buddy-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Trust Strip */
+.ss-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid #BCD5C8;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Floating Live Trip Dock (Bottom-Right Collapsible Widget)
+   ========================================================================== */
+.sticky-bar {
+  display: none !important; /* Replaced by sleek Floating Live Trip Dock */
+}
+.ss-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  width: min(370px, calc(100vw - 28px));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(27, 67, 50, 0.18);
+  border-radius: 22px;
+  box-shadow: var(--shadow-dock);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.ss-dock-head {
+  background: linear-gradient(135deg, #1B4332 0%, #245740 100%);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.ss-dock-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ss-dock-toggle {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+}
+.ss-dock-body {
+  padding: 14px 16px 16px;
+}
+.ss-dock.collapsed .ss-dock-body {
+  display: none;
+}
+.dock-summary-line {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 3px;
+}
+.dock-services-line {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.dock-progress-wrap {
+  height: 7px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.dock-progress-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.dock-progress-bar.over {
+  background: var(--accent);
+}
+.dock-budget-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.dock-care-mini {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.dock-care-mini summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dock-care-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+}
+.dock-care-mini-list label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.dock-care-mini-list input {
+  accent-color: var(--primary);
+}
+.dock-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dock-btn {
+  border-radius: 12px;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1.5px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  transition: all 0.16s ease;
+}
+.dock-btn:hover {
+  background: var(--primary-light);
+}
+.dock-btn.pay-cta {
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 11px;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 16px rgba(224, 122, 95, 0.3);
+}
+.dock-btn.pay-cta:hover {
+  background: var(--accent-dark);
+}
+
+/* ==========================================================================
+   Day-by-Day Visual Itinerary Drawer (Morning / Afternoon / Evening)
+   ========================================================================== */
+.itin-drawer-day {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.itin-drawer-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--primary-light);
+}
+.itin-slot {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.85rem;
+}
+.itin-slot:last-child {
+  border-bottom: none;
+}
+.itin-slot-time {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-align: center;
+  align-self: start;
+}
+.itin-slot-time.rest {
+  background: var(--gold-light);
+  color: #8A5A0B;
+}
+.itin-slot-time.evening {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+/* ==========================================================================
+   3D Flip-Card "Surprise Me!" Random Activity Modal
+   ========================================================================== */
+.flip-stage {
+  perspective: 1200px;
+  margin: 14px 0 18px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.flipped {
+  transform: rotateY(360deg);
+}
+.flip-face {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--surface-tint);
+  box-shadow: var(--shadow-bento);
+}
+.flip-photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.flip-body {
+  padding: 18px;
+}
+.flip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   SafarSaathi All-in-One Trip Pass Modal
+   ========================================================================== */
+.trip-pass-head {
+  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+  color: #fff;
+  margin: -28px -28px 20px;
+  padding: 24px 28px;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.trip-pass-ref {
+  font-family: var(--font-display);
+  background: rgba(255, 255, 255, 0.18);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  display: inline-block;
+}
+.drawer-foot {
+  padding-right: 24px;
+}
+.grand-total-row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-header .container.header-inner {
+  max-width: 1280px;
+  gap: 10px;
+}
+.header-controls {
+  gap: 6px;
+}
+body.a11y-senior .main-nav .nav-link {
+  font-size: 0.86rem;
+  padding: 6px 8px;
+}
+body.a11y-senior .pill-toggle.senior-pill {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+.pass-breakdown {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   ♿ Senior & Accessible Mode (60+) Overrides across ALL new components
+   ========================================================================== */
+body.a11y-senior .ss-hero h1 {
+  color: #0D261C;
+}
+body.a11y-senior .ss-filter-pill,
+body.a11y-senior .dock-btn,
+body.a11y-senior .gp-cta,
+body.a11y-senior .btn-signin,
+body.a11y-senior .bento-action {
+  min-height: 48px;
+  font-size: 0.96rem;
+}
+body.a11y-senior .gp-select,
+body.a11y-senior .gp-check {
+  font-size: 0.94rem;
+  min-height: 42px;
+}
+body.a11y-senior .ss-dock {
+  width: min(410px, calc(100vw - 24px));
+  border: 2.5px solid #0D261C;
+}
+body.a11y-senior .bento-card {
+  border-width: 2.5px;
+}
+body.a11y-senior .bento-badge {
+  background: rgba(13, 33, 25, 0.85);
+  border-color: #fff;
+  font-size: 0.82rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .ss-glass-planner {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 18px;
+  }
+  .gp-field {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 6px 12px;
+  }
+  .gp-cta {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .buddy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .bento-card.bento-large,
+  .bento-card.bento-wide,
+  .bento-card.bento-tall,
+  .bento-card.bento-medium,
+  .bento-card.bento-surprise {
+    grid-column: span 12;
+    grid-row: span 1;
+    min-height: 250px;
+  }
+  .ss-hero-fade {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 248, 245, 0.94) 0%,
+      rgba(250, 248, 245, 0.86) 55%,
+      rgba(250, 248, 245, 0.5) 100%
+    );
+  }
+  .ss-hero-inner {
+    padding: 40px 0 82px;
+  }
+  .buddy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .ss-glass-planner {
+    grid-template-columns: 1fr;
+  }
+  .ss-icon-filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  .ss-dock {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+  .itin-slot {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .itin-slot-time {
+    justify-self: start;
+  }
+  .trip-pass-head {
+    flex-direction: column;
+    margin: -24px -20px 18px;
+    padding: 20px;
+  }
+}
+
+@media print {
+  .ss-dock, .ss-filter-section, .ss-planner-wrap, .ss-icon-filters {
+    display: none !important;
+  }
+  .trip-pass-head {
+    background: #1B4332 !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+
+/* ==========================================================================
+   V2 Upgrade: Ultra-Snappy Animations, Animated Multi-Scene Hero &
+   Bespoke Spring-Tactile Budget Slider
+   ========================================================================== */
+
+/* -------- 1. Animated Multi-Scene Hero (Ken Burns + Crossfade + Sunlight Drift) -------- */
+.ss-hero-slides {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.ss-hero-slide {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 112%;
+  max-width: none !important;
+  height: 112%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+.ss-hero-slide.active {
+  opacity: 1;
+  animation: kenBurnsDrift 11s ease-in-out infinite alternate;
+}
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+/* Soft floating sunlit bokeh orbs over hero water & hills */
+.ss-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ss-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0.32;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.ss-orb-1 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, #FFD89B 0%, transparent 70%);
+  top: 6%;
+  right: 14%;
+  animation-duration: 13s;
+}
+.ss-orb-2 {
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(circle, #F6B29E 0%, transparent 70%);
+  bottom: 18%;
+  right: 34%;
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+.ss-orb-3 {
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, #A8DFC1 0%, transparent 70%);
+  top: 32%;
+  right: 4%;
+  animation-duration: 15s;
+  animation-delay: -5s;
+}
+@keyframes floatOrb {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-26px, 18px, 0) scale(1.14); }
+  100% { transform: translate3d(18px, -22px, 0) scale(0.95); }
+}
+
+/* Scene selector indicator pills (right edge above planner bar) */
+.ss-hero-dots {
+  position: absolute;
+  right: 28px;
+  bottom: 84px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(23, 33, 28, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.ss-hero-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+.ss-hero-dot.active {
+  width: 28px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.ss-hero-dot.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #fff;
+  transform-origin: left center;
+  animation: dotProgress 6.5s linear forwards;
+}
+@keyframes dotProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ss-hero-scene-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* Staggered Crisp Hero Entrance */
+.ss-hero-inner > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ss-hero-inner .ss-eyebrow { animation-delay: 0.05s; }
+.ss-hero-inner h1 { animation-delay: 0.14s; }
+.ss-hero-inner .ss-hero-sub { animation-delay: 0.23s; }
+.ss-hero-inner .ss-hero-pills { animation-delay: 0.31s; }
+.ss-glass-planner {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  animation: plannerPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+@keyframes heroEnter {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes plannerPop {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* -------- 2. Bespoke Tactile Budget Slider (60fps smooth gradient + floating bubble) -------- */
+.ss-slider-shell {
+  position: relative;
+  padding: 20px 0 6px;
+}
+.ss-slider-bubble {
+  position: absolute;
+  top: -4px;
+  left: var(--slider-pct, 25%);
+  transform: translateX(-50%) scale(0.96);
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 14px rgba(27, 67, 50, 0.28);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+.ss-slider-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+.ss-slider-shell.dragging .ss-slider-bubble {
+  transform: translateX(-50%) scale(1.1) translateY(-2px);
+  background: var(--accent);
+}
+.ss-slider-vibe {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ss-slider-vibe.vibe-comfort {
+  background: var(--gold-light);
+  color: #8A5A0B;
+}
+.ss-slider-vibe.vibe-luxury {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+/* Custom Range Styling (both Hero Glass Planner & Budget Engine sliders) */
+input[type="range"].gp-range,
+#budgetCapSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #1B4332 0%,
+    #2D6A4F calc(var(--slider-pct, 25%) * 0.65),
+    #E07A5F var(--slider-pct, 25%),
+    #E6DFD5 var(--slider-pct, 25%),
+    #E6DFD5 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+input[type="range"].gp-range::-webkit-slider-thumb,
+#budgetCapSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 34%, #1B4332 37%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.34), 0 0 0 2px #1B4332;
+  cursor: grab;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+input[type="range"].gp-range::-webkit-slider-thumb:hover,
+#budgetCapSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  box-shadow: 0 6px 18px rgba(224, 122, 95, 0.42), 0 0 0 3px #E07A5F;
+}
+input[type="range"].gp-range:active::-webkit-slider-thumb,
+#budgetCapSlider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.22);
+  box-shadow: 0 0 0 7px rgba(224, 122, 95, 0.22), 0 0 0 2.5px #E07A5F;
+}
+input[type="range"].gp-range::-moz-range-thumb,
+#budgetCapSlider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 34%, #1B4332 37%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.34), 0 0 0 2px #1B4332;
+  cursor: grab;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.gp-tick-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.gp-quick-btn {
+  background: none;
+  border: none;
+  padding: 1px 4px;
+  border-radius: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.gp-quick-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* -------- 3. Snappy Interactive Feel & Single-Row Filter Bar -------- */
+.ss-icon-filters {
+  gap: 6px;
+  padding-bottom: 18px;
+}
+.ss-filter-pill {
+  padding: 7px 10px;
+  font-size: 0.74rem;
+  gap: 5px;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ss-filter-pill svg {
+  width: 14px;
+  height: 14px;
+}
+.ss-filter-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.ss-filter-pill:active {
+  transform: scale(0.96);
+}
+
+/* Coral CTA animated light sheen */
+.gp-cta {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.gp-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: ctaSheen 4.4s ease-in-out infinite;
+}
+@keyframes ctaSheen {
+  0%, 62% { left: -120%; }
+  100% { left: 165%; }
+}
+.gp-cta:active {
+  transform: scale(0.96);
+}
+
+/* Snappy Checkbox & Button Press */
+.gp-check {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease;
+}
+.gp-check:active {
+  transform: scale(0.94);
+}
+.btn:active, .dock-btn:active, .trip-btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* Bento Card Glossy Sheen Sweep on Hover */
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.bento-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* Value Bump Micro-Animation when budget or items change */
+.bump-pop {
+  animation: bumpPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes bumpPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Smooth Scroll-Reveal Utility */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ss-hero-slide.active,
+  .ss-orb,
+  .ss-hero-dot.active::after,
+  .gp-cta::before {
+    animation: none !important;
+  }
+  .ss-hero-inner > *,
+  .ss-glass-planner,
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 920px) {
+  .ss-hero-dots {
+    right: 16px;
+    bottom: 72px;
+  }
+  .ss-hero-scene-label {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   V3 Upgrade: Vibrant, Colourful, Darker Animated Hero + Exact Clean
+   Airbnb-Editorial Rectangular Planner Box + 7-Card Pet-Friendly Grid
+   ========================================================================== */
+
+/* -------- 1. Vibrant, Colourful, Richer & Darker Animated Hero -------- */
+.ss-hero {
+  background: #0F261C;
+  border-bottom: none;
+}
+.ss-hero-stage {
+  min-height: 490px;
+}
+.ss-hero-slide {
+  filter: saturate(1.30) contrast(1.12) brightness(0.84);
+}
+.ss-hero-slide.active {
+  animation: kenBurnsVibrant 10s ease-in-out infinite alternate;
+}
+@keyframes kenBurnsVibrant {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+    filter: saturate(1.28) contrast(1.10) brightness(0.82);
+  }
+  50% {
+    filter: saturate(1.42) contrast(1.15) brightness(0.90);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-1.5%, -1.1%, 0);
+    filter: saturate(1.32) contrast(1.12) brightness(0.80);
+  }
+}
+
+/* Rich cinematic emerald-forest + warm twilight scrim (replaces pale white fade!) */
+.ss-hero-fade {
+  z-index: 1;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(9, 28, 20, 0.92) 0%,
+      rgba(13, 39, 28, 0.78) 38%,
+      rgba(22, 54, 40, 0.34) 68%,
+      rgba(12, 22, 20, 0.18) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(12, 32, 23, 0.78) 0%,
+      rgba(12, 32, 23, 0.08) 52%,
+      rgba(20, 14, 10, 0.22) 100%
+    );
+}
+
+/* Colourful animated aurora/bokeh light glow drifting vibrantly */
+.ss-orb {
+  filter: blur(42px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+.ss-orb-1 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #FFB703 0%, rgba(255, 183, 3, 0) 70%);
+  top: -4%;
+  right: 12%;
+  animation-duration: 9s;
+}
+.ss-orb-2 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, #E07A5F 0%, rgba(224, 122, 95, 0) 70%);
+  bottom: 8%;
+  right: 28%;
+  animation-duration: 7.5s;
+}
+.ss-orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #2EC4B6 0%, rgba(46, 196, 182, 0) 70%);
+  top: 26%;
+  left: 16%;
+  animation-duration: 11s;
+}
+
+/* Bright high-contrast editorial typography over darker vibrant hero */
+.ss-hero h1 {
+  color: #FFFFFF;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.36);
+}
+.ss-hero-sub {
+  color: rgba(255, 250, 240, 0.94);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+.ss-eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #FFE4A3;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+.ss-hero-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+.ss-hero-pill.coral {
+  background: rgba(224, 122, 95, 0.90);
+  border-color: rgba(255, 214, 199, 0.55);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(224, 122, 95, 0.36);
+}
+
+/* Crisp dark scene-dot bar */
+.ss-hero-dots {
+  background: rgba(9, 24, 17, 0.58);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* -------- 2. Exact Clean Mockup Rectangular Floating Planner Box -------- */
+.ss-planner-wrap {
+  margin-top: -54px;
+}
+.ss-glass-planner.ss-editorial-bar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(10, 28, 20, 0.24), 0 4px 12px rgba(10, 28, 20, 0.08);
+  padding: 16px 18px 16px 22px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr 1.08fr 1.68fr auto;
+  gap: 0;
+  align-items: center;
+}
+.ss-editorial-bar .gp-field {
+  padding: 4px 18px;
+  border-right: 1px solid #E8E1D7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 62px;
+}
+.ss-editorial-bar .gp-field:first-child {
+  padding-left: 4px;
+}
+.ss-editorial-bar .gp-field.gp-filters-col {
+  border-right: none;
+}
+.ss-editorial-bar .gp-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: #17211C;
+  margin-bottom: 3px;
+}
+/* Borderless airy Airbnb-style dropdowns (no clunky grey boxes!) */
+.ss-editorial-bar .gp-clean-select {
+  border: none;
+  background: transparent;
+  padding: 2px 18px 2px 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #56635D;
+  cursor: pointer;
+  border-radius: 6px;
+  outline: none;
+}
+.ss-editorial-bar .gp-clean-select:hover {
+  color: #1B4332;
+}
+.ss-editorial-bar .gp-clean-select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Clean airy Slider column */
+.ss-editorial-bar .gp-slider-col {
+  padding-top: 2px;
+}
+.ss-editorial-bar .ss-slider-shell {
+  padding: 18px 0 2px;
+}
+.ss-editorial-bar .gp-tick-row {
+  margin-top: 2px;
+}
+
+/* Clean inline checkmark filters — zero clunky pill borders! */
+.gp-inline-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 2px;
+}
+.gp-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6B7771;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.16s ease, transform 0.14s ease;
+  white-space: nowrap;
+}
+.gp-inline-check:hover {
+  color: #1B4332;
+}
+.gp-inline-check:active {
+  transform: scale(0.95);
+}
+.gp-inline-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.gp-inline-check.active {
+  color: #1B4332;
+  font-weight: 700;
+}
+
+/* Clean rounded coral button matching mockup */
+.ss-editorial-bar .gp-cta {
+  border-radius: 14px;
+  padding: 16px 28px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #E58266 0%, #D46548 100%);
+  box-shadow: 0 8px 22px rgba(224, 122, 95, 0.36);
+  margin-left: 8px;
+}
+
+/* Smooth rounded transition from dark hero band back to warm sand canvas */
+.ss-hero {
+  background: linear-gradient(180deg, #0F261C 0%, #0F261C calc(100% - 34px), var(--bg) calc(100% - 34px));
+  padding-bottom: 12px;
+}
+
+/* -------- 3. 7-Card Multi-Gen Profile Grid (with Pet-Friendly!) -------- */
+.profile-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+@media (max-width: 1180px) {
+  .profile-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ss-glass-planner.ss-editorial-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .ss-editorial-bar .gp-field {
+    border-right: none;
+    border-bottom: 1px solid #E8E1D7;
+    padding: 8px 8px 12px;
+  }
+  .ss-editorial-bar .gp-cta {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 680px) {
+  .profile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ss-glass-planner.ss-editorial-bar {
+    grid-template-columns: 1fr;
+  }
+}
+/* Senior Mode keeps crisp white hero readability */
+body.a11y-senior .ss-hero h1 {
+  color: #FFFFFF;
+}
+body.a11y-senior .ss-editorial-bar .gp-clean-select,
+body.a11y-senior .gp-inline-check {
+  font-size: 0.92rem;
+}
+
+
+/* ==========================================================================
+   V4 Upgrade: Custom Illustrated SafarSaathi Logo + Luminous Brightness,
+   Pop-Up Lift & Glowing Border Hover Effects on Cards & Cart
+   ========================================================================== */
+
+/* -------- 1. Custom SafarSaathi Final Logo with Crisp White Boundaries -------- */
+.brand-mark.ss-mark.ss-logo-wrap {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(27, 67, 50, 0.18), 0 6px 16px rgba(27, 67, 50, 0.18);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+}
+.ss-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+.brand:hover .brand-mark.ss-logo-wrap {
+  transform: translateY(-2px) scale(1.09) rotate(-2deg);
+  border-color: #FFFFFF;
+  filter: brightness(1.08) saturate(1.1);
+  box-shadow: 0 0 0 2.5px #E07A5F, 0 10px 26px rgba(27, 67, 50, 0.26);
+}
+.ss-footer-logo {
+  width: 154px;
+  height: 154px;
+  object-fit: cover;
+  border-radius: 30px;
+  background: #FFFFFF;
+  padding: 2px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+.ss-footer-logo:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: brightness(1.08) saturate(1.08);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 4px #E07A5F, 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+/* -------- 2. Pop-Up Lift, Brightness & Glowing Border on ALL Cards & Cart -------- */
+.bento-card,
+.dest-card,
+.select-card,
+.buddy-card,
+.profile-card,
+.step-card,
+.day-card,
+.spotlight-card,
+.care-photo-card,
+.drawer-section {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    filter 0.24s ease !important;
+  will-change: transform, box-shadow;
+}
+
+/* Photo-backed editorial Bento, Spotlight & Care cards */
+.bento-card:hover,
+.spotlight-card:hover,
+.care-photo-card:hover {
+  transform: translateY(-6px) scale(1.018) !important;
+  border-color: #E07A5F !important;
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow:
+    0 0 0 3px rgba(224, 122, 95, 0.42),
+    0 0 22px rgba(224, 122, 95, 0.28),
+    0 22px 46px rgba(17, 43, 32, 0.28) !important;
+}
+
+/* Surface Trip Cards: Destinations, Stays, Transport, Places, Experiences, Buddies, Profiles, Steps, Itinerary, Drawer Cart Items */
+.dest-card:hover,
+.select-card:hover,
+.buddy-card:hover,
+.profile-card:hover,
+.step-card:hover,
+.day-card:hover,
+.drawer-section:hover {
+  transform: translateY(-5px) scale(1.016) !important;
+  border-color: #E07A5F !important;
+  filter: brightness(1.03);
+  box-shadow:
+    0 0 0 3px rgba(224, 122, 95, 0.28),
+    0 18px 36px rgba(27, 67, 50, 0.16) !important;
+}
+.dest-card:hover .dest-media img {
+  filter: brightness(1.09) saturate(1.1);
+}
+
+/* Cart Button (Header My Plan Badge) Pop-Up, Brightness & Glowing Border */
+.trip-btn {
+  border: 2px solid transparent;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+.trip-btn:hover {
+  transform: translateY(-3px) scale(1.09) !important;
+  filter: brightness(1.12) saturate(1.1);
+  border-color: #FFE4A3 !important;
+  box-shadow:
+    0 0 0 4px rgba(224, 122, 95, 0.38),
+    0 12px 28px rgba(224, 122, 95, 0.42) !important;
+}
+
+/* Floating Live Trip Dock (Cart Dock) Pop-Up, Brightness & Border Glow */
+.ss-dock {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.22s ease, filter 0.22s ease !important;
+}
+.ss-dock:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  border-color: #E07A5F !important;
+  filter: brightness(1.04);
+  box-shadow:
+    0 0 0 3px rgba(224, 122, 95, 0.34),
+    0 0 26px rgba(27, 67, 50, 0.24),
+    0 22px 52px rgba(17, 43, 32, 0.32) !important;
+}
+
+/* Senior Mode keeps crisp extra-visible hover borders */
+body.a11y-senior .bento-card:hover,
+body.a11y-senior .dest-card:hover,
+body.a11y-senior .select-card:hover,
+body.a11y-senior .buddy-card:hover,
+body.a11y-senior .ss-dock:hover {
+  box-shadow:
+    0 0 0 4px #E07A5F,
+    0 20px 44px rgba(13, 33, 25, 0.3) !important;
+}
+
+
+/* ==========================================================================
+   V5 Upgrade: Clickable External Redirect Buttons
+   (Airbnb, Booking.com, MakeMyTrip, Google Maps, Kids Parks, IndiGo, ixigo,
+   redBus, IRCTC, Savaari, Uber & Ola)
+   ========================================================================== */
+.ext-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 8px;
+}
+.ext-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--primary-dark);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+.ext-link-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.06);
+  box-shadow: 0 5px 14px rgba(27, 67, 50, 0.16);
+}
+.ext-arrow {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* Recognizable brand-harmonized pill tints */
+.ext-airbnb {
+  background: #FFF1F2;
+  border-color: #FF5A5F;
+  color: #C81E3A;
+}
+.ext-booking {
+  background: #EEF4FF;
+  border-color: #2563EB;
+  color: #1E3A8A;
+}
+.ext-mmt {
+  background: #FFF3F0;
+  border-color: #E5482E;
+  color: #B42318;
+}
+.ext-maps {
+  background: #EBF7F0;
+  border-color: #1E8E5A;
+  color: #145E3B;
+}
+.ext-park {
+  background: #FDF4DC;
+  border-color: #D4941C;
+  color: #7D5106;
+}
+.ext-indigo {
+  background: #EDF0FF;
+  border-color: #2D40A8;
+  color: #1E2C7A;
+}
+.ext-ixigo {
+  background: #FFF3EB;
+  border-color: #EC5B24;
+  color: #B23A0E;
+}
+.ext-redbus {
+  background: #FDECEC;
+  border-color: #D84E55;
+  color: #9E1F27;
+}
+.ext-irctc {
+  background: #EEF3FA;
+  border-color: #2A579A;
+  color: #1C3E70;
+}
+.ext-savaari {
+  background: #EAF6F6;
+  border-color: #1D7874;
+  color: #114D4A;
+}
+.ext-uber {
+  background: #F1F1F1;
+  border-color: #333333;
+  color: #111111;
+}
+.ext-ola {
+  background: #F3FCE8;
+  border-color: #65A30D;
+  color: #365314;
+}
+
+/* Senior Mode: comfortably larger tap targets for all external booking/map links */
+body.a11y-senior .ext-link-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+
+/* ==========================================================================
+   V6 Upgrade: Clickable Destination Images (Wiki + Google Maps) &
+   Find Travel Partner Section (Split-Budget for Bachelors & Solo Travelers)
+   ========================================================================== */
+
+/* Keep all 7 top nav links crisp inside 1280px */
+.main-nav .nav-link {
+  font-size: 0.81rem;
+  padding: 7px 8px;
+}
+.nav-partner-link {
+  color: var(--accent-dark) !important;
+  font-weight: 700 !important;
+}
+.nav-partner-link:hover {
+  background: var(--accent-light) !important;
+}
+
+/* Wikipedia pill button tint */
+.ext-wiki {
+  background: #F4F4F5;
+  border-color: #71717A;
+  color: #27272A;
+}
+
+/* Clickable Destination Image & Overlay Hint */
+.dest-media-clickable {
+  cursor: pointer;
+}
+.dest-media-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(15, 38, 28, 0.86);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.dest-media-clickable:hover .dest-media-hint {
+  background: #E07A5F;
+  transform: scale(1.06);
+}
+
+/* Destination Quick Modal (Wiki + Maps) */
+.dest-quick-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.dest-quick-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dest-quick-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(13, 33, 25, 0.86) 0%, rgba(13, 33, 25, 0.1) 65%);
+}
+.dest-quick-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.94);
+}
+.dest-quick-title {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  z-index: 2;
+  color: #FFFFFF;
+}
+.dest-quick-title h3 {
+  margin: 6px 0 2px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.dest-quick-title small {
+  opacity: 0.9;
+  font-size: 0.84rem;
+}
+.dest-quick-body {
+  padding: 20px 22px 22px;
+}
+.dest-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.dest-quick-stats > div {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.dest-quick-stats span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.dest-quick-stats strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--primary-dark);
+}
+.dest-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dest-quick-actions > * {
+  flex: 1;
+  min-width: 130px;
+}
+
+/* Find Travel Partner Split-Budget Banner */
+.partner-banner {
+  background: linear-gradient(135deg, #1B4332 0%, #245740 58%, #3A5E4B 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-bento);
+}
+.partner-banner h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  color: #FFFFFF;
+}
+.partner-banner p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Partner Cards Grid */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.partner-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    filter 0.24s ease;
+}
+.partner-card:hover {
+  transform: translateY(-5px) scale(1.016);
+  border-color: #E07A5F;
+  filter: brightness(1.03);
+  box-shadow:
+    0 0 0 3px rgba(224, 122, 95, 0.28),
+    0 18px 36px rgba(27, 67, 50, 0.16);
+}
+.partner-card.connected {
+  border-color: var(--primary);
+  background: #F4F9F6;
+}
+.partner-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.partner-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1B4332 0%, #E07A5F 100%);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+}
+.partner-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.partner-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.partner-save-pill {
+  background: var(--success-light);
+  color: var(--success);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.partner-date-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 7px 11px;
+  border-radius: 10px;
+}
+.partner-bio {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+.partner-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1080px) {
+  .partner-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .partner-grid {
+    grid-template-columns: 1fr;
+  }
+  .partner-banner {
+    padding: 22px 20px;
+  }
+  .dest-quick-stats {
+    grid-template-columns: 1fr;
+  }
+}
